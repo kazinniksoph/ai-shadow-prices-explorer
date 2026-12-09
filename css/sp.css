@@ -33,6 +33,10 @@
 .sp-sub { margin: -6px 0 16px; max-width: 34ch; font-size: 21px; line-height: 1.32; letter-spacing: -0.012em; color: var(--color-fg-muted); text-wrap: balance; }
 .sp-terms b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
 .sp-now { margin: 0; max-width: 60ch; font-size: var(--cds-font-size-heading); line-height: 1.5; text-wrap: pretty; }
+/* The opening lines: one short answer for each question, its name in a column on the left. */
+.sp-answers { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px var(--cds-gap-md); max-width: 70ch; margin: 18px 0 0; line-height: 1.5; }
+.sp-answers dt { padding-top: 0.45em; font-family: var(--sp-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-fg-muted); }
+.sp-answers dd { margin: 0; min-width: 0; text-wrap: pretty; }
 .sp-terms { margin: 0; max-width: 90ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 2px solid var(--color-warn); padding: 1px 0 1px var(--cds-pad-md); }
 .sp-hero-svg { display: block; overflow: visible; }
 .sp-hero-curves path { fill: none; stroke-linecap: round; }
@@ -91,8 +95,11 @@
 .sp-tile-n { font-weight: var(--cds-font-weight-medium); line-height: 1.3; min-height: 2.6em; margin-top: 2px; }
 .sp-tile-v { font-size: calc(var(--cds-font-size-title) * 1.08); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; margin-top: 8px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .sp-tile-v b { font-weight: 400; }
+/* A unit such as 'per megawatt-day' moves to the next line whole rather than breaking at its hyphen. */
+.sp-unit { white-space: nowrap; }
 .sp-tile-m { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sp-spark { display: block; height: 38px; margin-top: 8px; }
+.sp-tile .sp-legend { margin: 4px 0 0; gap: 2px 12px; }
 
 /* controls */
 .sp-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; margin: 0 0 var(--cds-gap-md); }
@@ -243,6 +250,9 @@
   .sp-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'main' 'foot'; }
   .sp-hero { height: 104px; }
   .sp-head-main { padding-top: 0; }
+  .sp-answers { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .sp-answers dt { padding-top: 0; }
+  .sp-answers dd + dt { margin-top: 12px; }
 }
 @container (max-width: 720px) {
   .sp-ts { grid-template-columns: minmax(0, 1fr); }
