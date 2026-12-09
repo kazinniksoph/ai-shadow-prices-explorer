@@ -328,6 +328,22 @@
     forget();
     location.reload();
   });
+  // The footer sits outside the explorer, so its links to a tab (#sources) open that tab here.
+  $('site-foot').addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const sp = window.SP;
+    if (!a || !sp || !sp.openTab) return;
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    sp.openTab(id);
+    // Scroll now and again once the tab has drawn (16 ms on), as its height changes when it fills.
+    const go = () => {
+      const panel = document.getElementById(id);
+      if (panel) panel.scrollIntoView({block: 'start'});
+    };
+    go();
+    setTimeout(go, 80);
+  });
 
   (async () => {
     if (!window.d3) return showLock('A script the explorer needs (d3, from cdn.jsdelivr.net) did not load. Check the connection, then reload the page.');

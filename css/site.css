@@ -37,6 +37,7 @@ body { margin: 0; padding: 14px clamp(14px, 3vw, 32px) 40px; font-family: var(--
 /* the foot */
 .site-foot { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .site-foot p { margin: 0; max-width: 90ch; }
+.site-foot p + p { margin-top: 4px; }
 .site-error, .site-noscript { margin: 0 0 16px; color: var(--color-bad); }
 
 /* the dashboard's own select and loading placeholder, which the explorer's markup uses */

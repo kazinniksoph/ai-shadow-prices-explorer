@@ -30,6 +30,8 @@
 .sp-mark::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 200deg, var(--sp-c2, currentColor), var(--sp-c0, currentColor), var(--sp-c4, currentColor), var(--sp-c3, currentColor), var(--sp-c1, currentColor), var(--sp-c2, currentColor)); -webkit-mask: radial-gradient(circle, transparent 4.4px, #000 5px); mask: radial-gradient(circle, transparent 4.4px, #000 5px); }
 .sp-mark::after { content: ''; position: absolute; inset: 5.5px; border-radius: 50%; background: var(--color-fg); }
 .sp-title { font-family: var(--font-anthropic-sans); font-weight: 400; font-size: 36px; font-size: clamp(30px, 4.8cqi, 54px); letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 18px; }
+.sp-sub { margin: -6px 0 16px; max-width: 34ch; font-size: 21px; line-height: 1.32; letter-spacing: -0.012em; color: var(--color-fg-muted); text-wrap: balance; }
+.sp-terms b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
 .sp-now { margin: 0; max-width: 60ch; font-size: var(--cds-font-size-heading); line-height: 1.5; text-wrap: pretty; }
 .sp-terms { margin: 0; max-width: 90ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 2px solid var(--color-warn); padding: 1px 0 1px var(--cds-pad-md); }
 .sp-hero-svg { display: block; overflow: visible; }

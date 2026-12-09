@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://cdn.jsdelivr.net 'sha256-0xOV+MkHVyHb+VR5Uy6vSDYh72ClXQOVIfeGXPnUi3M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>AI shadow prices · data explorer</title>
+<title>The Economics of AI Infrastructure · Data explorer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230b8bb0'/%3E%3Cstop offset='0.5' stop-color='%235a46e0'/%3E%3Cstop offset='1' stop-color='%23c96a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='url(%23g)' stroke-width='4.5'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%235a46e0'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="stylesheet" href="css/tokens.css?v=e7afe60ba4">
-<link rel="stylesheet" href="css/site.css?v=88f4a9746d">
-<link rel="stylesheet" href="css/sp.css?v=786941c9bf">
+<link rel="stylesheet" href="css/site.css?v=5c0cae11b9">
+<link rel="stylesheet" href="css/sp.css?v=7e8bf6821b">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -29,8 +29,8 @@
 <main class="site-lock" id="site-lock" hidden>
   <form class="site-lock-card" id="site-lock-form">
     <p class="sp-eyebrow"><span class="sp-mark" aria-hidden="true"></span>Data explorer</p>
-    <h1 class="site-lock-title">AI shadow prices</h1>
-    <p class="site-lock-text">What AI compute costs and what it uses: chips, servers, data centers, power and GPU rents. Enter the password you were given.</p>
+    <h1 class="site-lock-title">The Economics of AI Infrastructure</h1>
+    <p class="site-lock-text">What does it cost to build and run AI, and how is that changing over time? Enter the password you were given.</p>
     <label class="site-lock-label" for="site-password">Password</label>
     <input class="site-lock-input" id="site-password" type="password" autocomplete="current-password" required>
     <label class="site-lock-keep"><input type="checkbox" id="site-keep"> Keep me signed in on this device</label>
@@ -42,11 +42,12 @@
 <div id="dash-root" hidden></div>
 
 <footer class="site-foot" id="site-foot" hidden>
-  <p>A snapshot of the project's data, exported 8 December 2026. The Sources tab gives each source and its terms. Data center sites: Epoch AI, Frontier Data Centers, CC BY 4.0.</p>
+  <p>Data as of December 8, 2026. See <a class="sp-a" href="#sources">Sources</a> for data providers and usage restrictions, including PJM and Crusoe.</p>
+  <p>Data center locations: Epoch AI, Frontier Data Centers (CC BY 4.0).</p>
 </footer>
 <noscript><p class="site-noscript">This explorer needs JavaScript.</p></noscript>
 
-<script type="application/json" id="site-config">{"key":{"salt":"OvCyiCAftchEat2XFFatrw==","iterations":600000,"check":"pEjCtQ2Y9SVH1Ctx9KoSoZVQTzImIGFcJNfrgPkIH3PJHM/zQzaVyPZ9kz1GRgfvQ+jsJgJYo6bydmc="},"app":"app/app.bin?v=ff1b7a3ee5","files":{"baskets":"data/baskets.bin?v=a7cbe2ac43","catalog":"data/catalog.bin?v=c996ea8606","collectors":"data/collectors.bin?v=f875931f87","eia_states":"data/eia_states.bin?v=b4c8b20514","events":"data/events.bin?v=a27a57e5ca","gpu_availability":"data/gpu_availability.bin?v=863870ba15","gpu_quotes":"data/gpu_quotes.bin?v=d178a78c0d","observations":"data/observations.bin?v=2882edb434","short_interest":"data/short_interest.bin?v=d8e72c708d","site_timeline":"data/site_timeline.bin?v=fc8572c7f8","sites":"data/sites.bin?v=3bae2ea325"}}</script>
-<script src="js/runtime.js?v=a5051f6809"></script>
+<script type="application/json" id="site-config">{"key":{"salt":"OvCyiCAftchEat2XFFatrw==","iterations":600000,"check":"pEjCtQ2Y9SVH1Ctx9KoSoZVQTzImIGFcJNfrgPkIH3PJHM/zQzaVyPZ9kz1GRgfvQ+jsJgJYo6bydmc="},"app":"app/app.bin?v=8c98d1ef2a","files":{"baskets":"data/baskets.bin?v=a7cbe2ac43","catalog":"data/catalog.bin?v=c996ea8606","collectors":"data/collectors.bin?v=f875931f87","eia_states":"data/eia_states.bin?v=b4c8b20514","events":"data/events.bin?v=a27a57e5ca","gpu_availability":"data/gpu_availability.bin?v=863870ba15","gpu_quotes":"data/gpu_quotes.bin?v=d178a78c0d","observations":"data/observations.bin?v=2882edb434","short_interest":"data/short_interest.bin?v=d8e72c708d","site_timeline":"data/site_timeline.bin?v=fc8572c7f8","sites":"data/sites.bin?v=3bae2ea325"}}</script>
+<script src="js/runtime.js?v=98f10cab4e"></script>
 </body>
 </html>
