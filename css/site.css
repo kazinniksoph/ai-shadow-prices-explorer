@@ -1,0 +1,61 @@
+/* The shared site's frame: the bar above the explorer, the lock, the footer, and the two pieces of the
+   dashboard's own styling the explorer relies on (its select and its loading placeholder). The colors
+   are the tokens in tokens.css, which scripts/build_site.py writes from explorer/look.json. */
+html { background: var(--color-bg); color: var(--color-fg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 14px clamp(14px, 3vw, 32px) 40px; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.5; }
+#dash-root, .site-bar, .site-foot { max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+/* the bar: who it is for, the theme and, once open, the lock */
+.site-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 0 0 14px; margin-bottom: 22px; border-bottom: 1px solid var(--color-border-line); }
+.site-bar-note { margin: 0; font-family: var(--site-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-fg-muted); }
+.site-bar-tools { display: flex; align-items: center; gap: 8px; }
+.site-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); }
+.site-seg button, .site-btn { appearance: none; margin: 0; padding: 4px 12px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); cursor: pointer; }
+.site-seg button:hover, .site-btn:hover { color: var(--color-fg); }
+.site-seg button[aria-pressed='true'] { background: var(--color-fg); color: var(--color-bg); }
+.site-btn { border: 1px solid var(--color-border-line); background: var(--color-panel); }
+.site-seg button:focus-visible, .site-btn:focus-visible, .site-lock-go:focus-visible, .site-lock-keep input:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+
+/* the lock */
+.site-lock { position: relative; display: grid; place-items: center; min-height: calc(100vh - 160px); min-height: calc(100dvh - 160px); padding: 24px 0 48px; }
+.site-lock::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(52rem 30rem at 88% -6%, var(--site-glow), transparent 70%); }
+.site-lock[hidden] { display: none; }
+.site-lock-card { position: relative; box-sizing: border-box; width: min(100%, 470px); padding: 30px 30px 24px; border: 1px solid var(--color-border-line); border-radius: 16px; background: var(--color-panel); box-shadow: var(--site-card-shadow); overflow: hidden; }
+.site-lock-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--sp-spectrum); }
+.site-lock-card .sp-eyebrow { margin-bottom: 16px; }
+.site-lock-title { margin: 0 0 10px; font-weight: 400; font-size: 36px; letter-spacing: -0.035em; line-height: 1.02; }
+.site-lock-text { margin: 0 0 22px; color: var(--color-fg-muted); }
+.site-lock-label { display: block; margin: 0 0 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.site-lock-input { box-sizing: border-box; width: 100%; padding: 9px 14px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-bg); color: var(--color-fg); font: inherit; }
+.site-lock-input:focus { outline: none; border-color: var(--color-fg-muted); }
+.site-lock-keep { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); cursor: pointer; }
+.site-lock-keep input { margin: 0; accent-color: var(--color-fg); }
+.site-lock-go { width: 100%; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); font: inherit; font-weight: var(--cds-font-weight-medium); cursor: pointer; }
+.site-lock-go:disabled { opacity: 0.6; cursor: progress; }
+.site-lock-msg { min-height: 1.5em; margin: 12px 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+/* the foot */
+.site-foot { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.site-foot p { margin: 0; max-width: 90ch; }
+.site-error, .site-noscript { margin: 0 0 16px; color: var(--color-bad); }
+
+/* the dashboard's own select and loading placeholder, which the explorer's markup uses */
+.dash-select { font: inherit; font-size: 13px; padding: 5px 9px; border: 1px solid var(--color-border-line); border-radius: 8px; background-color: var(--color-panel); color: var(--color-fg); }
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after { content: ''; position: absolute; inset: 2px; border-radius: 4px; background: var(--color-border-line); opacity: 0.6; }
+
+@media (max-width: 480px) {
+  .site-lock-card { padding: 24px 20px 18px; }
+  .site-lock-title { font-size: 30px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-lock-card { animation: site-rise 0.5s var(--cds-ease-out) both; }
+}
+@keyframes site-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media print {
+  .site-bar, .site-lock, .site-foot { display: none !important; }
+  body { padding: 0; }
+  .site-lock-card { animation: none; }
+}
