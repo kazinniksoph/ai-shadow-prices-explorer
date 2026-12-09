@@ -89,6 +89,26 @@
   .sp-q { grid-template-columns: 210px minmax(0, 1fr); }
   .sp-q .sp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* overview: the bottleneck scorecard, a rating and one line per bottleneck. The rating's shape and word
+   carry it; its color (the dashboard's status colors) only repeats them. */
+.sp-sc-list { list-style: none; margin: 0; padding: 0; }
+.sp-sc { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 2px var(--cds-gap-md); align-items: baseline; padding: 9px 0; border-top: 1px solid var(--color-border-line); }
+.sp-sc:first-child { border-top: 0; padding-top: 2px; }
+.sp-sc-r { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-weight: var(--cds-font-weight-medium); }
+.sp-sc-i { flex: none; width: 10px; height: 10px; fill: currentColor; color: var(--color-fg-muted); }
+.sp-sc[data-rating='limit'] .sp-sc-i { color: var(--color-bad); }
+.sp-sc[data-rating='tightening'] .sp-sc-i { color: var(--color-warn); }
+.sp-sc[data-rating='easing'] .sp-sc-i { color: var(--color-ok); }
+.sp-sc[data-rating='unrated'] .sp-sc-r { font-weight: 400; color: var(--color-fg-muted); }
+.sp-sc-n { all: unset; justify-self: start; cursor: pointer; font-weight: var(--cds-font-weight-medium); line-height: 1.35; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.sp-sc-n:hover { text-decoration-color: var(--color-fg-muted); }
+.sp-sc-n:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; border-radius: 3px; }
+.sp-sc-w { grid-column: 2; margin: 0; color: var(--color-fg-muted); max-width: 84ch; }
+.sp-sc-rule { margin: var(--cds-gap-md) 0 0; max-width: 92ch; }
+@container (min-width: 700px) {
+  .sp-sc { grid-template-columns: 8.6em 13.5em minmax(0, 1fr); }
+  .sp-sc-w { grid-column: 3; }
+}
 .sp-tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .sp-tile { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--sp-r); padding: 14px 16px 10px; cursor: pointer; text-align: left; }
 .sp-tile:hover { border-color: transparent; background: linear-gradient(var(--color-panel), var(--color-panel)) padding-box, var(--sp-spectrum) border-box; }
